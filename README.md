@@ -42,3 +42,7 @@ escreve para a família — o endereço está no rodapé de toda página.
 > feita direto no HTML gerado some na próxima regeneração — replique a
 > correção no gerador também. Contagem oficial: 407 pessoas (401 com nome
 > registrado + 6 sem nome registrado, identificadas pelo parentesco no índice).
+>
+> O rodapé de todas as páginas traz "Última atualização: 8 de dezembro de
+> 2026" — a data precisa ser atualizada a cada regeneração do site. O ideal é
+> o gerador escrever a data corrente automaticamente ao gerar as páginas.

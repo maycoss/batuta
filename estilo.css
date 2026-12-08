@@ -592,6 +592,7 @@ footer small{color:rgba(248,241,222,.85);font-size:.82rem}
 .rodape-links{margin-top:1rem;font-size:.86rem}
 .rodape-links a{color:var(--papel)}
 .rodape-lgpd{margin:.9rem auto 0;max-width:620px;font-size:.78rem;color:rgba(248,241,222,.75)}
+.rodape-atualizacao{margin:.6rem auto 0;font-size:.82rem;color:rgba(248,241,222,.85)}
 .rodape-lgpd a{color:var(--papel)}
 
 /* ── Responsivo e movimento ──────────────────────────────────────────────── */
