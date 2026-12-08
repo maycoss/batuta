@@ -36,3 +36,9 @@ entrar neste repositório**. Ele fica na fonte, fora da internet.
 A árvore oficial vive no MyHeritage. De lá sai o GEDCOM, que vira `arvore.json`,
 que gera estas páginas. Quem tiver correção a fazer, ou foto de quem já se foi,
 escreve para a família — o endereço está no rodapé de toda página.
+
+> Atenção a quem for corrigir estas páginas: elas são geradas (GEDCOM →
+> arvore.json → páginas) e o gerador não vive neste repositório. Correção
+> feita direto no HTML gerado some na próxima regeneração — replique a
+> correção no gerador também. Contagem oficial: 407 pessoas (401 com nome
+> registrado + 6 sem nome registrado, identificadas pelo parentesco no índice).

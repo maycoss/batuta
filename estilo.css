@@ -151,13 +151,13 @@ h1{
 }
 
 /* ── Divisor ─────────────────────────────────────────────────────────────── */
-.batuta-divisor{display:flex;justify-content:center;padding:1.3rem 0}
-.batuta-divisor svg{width:min(320px,70%);height:22px}
+.batuta-divisor{display:flex;justify-content:center;padding:.8rem 0}
+.batuta-divisor svg{width:min(480px,85%);height:22px}
 
 /* ── Seções ──────────────────────────────────────────────────────────────── */
 /* o sistema pede py-24 (96px). Aqui o teto é 4rem porque as seções já vêm
    separadas pelo divisor da batuta, que ocupa espaço vertical por conta dele */
-section{padding:clamp(1.8rem,6vw,4rem) 0;position:relative}
+section{padding:clamp(1.2rem,4vw,2.4rem) 0;position:relative}
 h2{font-family:'Abril Fatface',serif;font-weight:400;font-size:clamp(1.6rem,5vw,2.3rem);margin-bottom:.35rem}
 /* rabisco sublinhando o título — o "squiggle" do sistema, em SVG embutido */
 h2::after{
@@ -264,11 +264,12 @@ h2.sem-rabisco::after{display:none}
 .abaixo > .galho:last-child::before{border-top-right-radius:7px}
 
 /* ── o meio ──────────────────────────────────────────────────────────────────
-   O cartão vermelho tem que ficar no CENTRO da árvore, não no centro da linha:
-   é nele que a haste dos pais desce e é dele que a dos filhos sai. Com o
-   cônjuge só ao lado direito, o cartão escorregava para a esquerda e a linha
-   caía no vão entre os dois. Os dois `.lado` com flex igual resolvem: o vazio
-   da esquerda pesa o mesmo que os cônjuges da direita. */
+   O retrato maior (aro vermelho, nome em amarelo) tem que ficar no CENTRO da
+   árvore, não no centro da linha: é nele que a haste dos pais desce e é dele
+   que a dos filhos sai. Com o cônjuge só ao lado direito, o retrato
+   escorregava para a esquerda e a linha caía no vão entre os dois. Os dois
+   `.lado` com flex igual resolvem: o vazio da esquerda pesa o mesmo que os
+   cônjuges da direita. */
 /* A pessoa e os cônjuges ficam na MESMA fileira — cônjuge não é geração —,
    ligados por uma barra de união. Cada um vira uma coluna, e os filhos daquela
    união descem de quem os teve. Sem isso, todos os filhos saíam de um rail só,
@@ -495,7 +496,7 @@ details.dobra > summary:hover{transform:translate(-2px,-2px);box-shadow:var(--po
 /* ── Marquee: os sobrenomes da árvore passando devagar ───────────────────── */
 .marquise{
     overflow:hidden;border-top:var(--b) solid var(--tinta);border-bottom:var(--b) solid var(--tinta);
-    background:var(--creme);padding:.55rem 0;margin:2.4rem 0;
+    background:var(--creme);padding:.55rem 0;margin:1.6rem 0;
 }
 .marquise-trilho{display:flex;width:max-content;animation:desliza 42s linear infinite}
 .marquise:hover .marquise-trilho{animation-play-state:paused}
@@ -508,9 +509,9 @@ details.dobra > summary:hover{transform:translate(-2px,-2px);box-shadow:var(--po
 
 /* ── Entrada: os blocos pipocam em vez de aparecer prontos ───────────────── */
 @keyframes entra{from{opacity:0;transform:scale(.9) translateY(10px)}to{opacity:1;transform:none}}
-.pipoca{animation:entra .5s var(--mola) both}
-.pipoca-1{animation-delay:.05s} .pipoca-2{animation-delay:.13s}
-.pipoca-3{animation-delay:.21s} .pipoca-4{animation-delay:.29s}
+.pipoca{animation:entra .45s var(--mola) both}
+.pipoca-1{animation-delay:0s} .pipoca-2{animation-delay:.06s}
+.pipoca-3{animation-delay:.12s} .pipoca-4{animation-delay:.18s}
 .historia{max-width:740px;transform:rotate(-.3deg)}
 .historia h3{font-family:'Abril Fatface',serif;font-weight:400;font-size:1.3rem;margin-bottom:.6rem}
 .historia p{margin-bottom:.9rem;font-size:.98rem;text-align:justify;hyphens:auto}
@@ -654,6 +655,7 @@ footer small{color:rgba(248,241,222,.85);font-size:.82rem}
     .fonetica,.definicoes{display:none}
     .arvore-caixa{border:1px solid #000;box-shadow:none;background:#fff;padding:.6rem;border-radius:8px}
     .arvore-rolagem{overflow:visible!important}
+    #arvore-render{zoom:1 !important}
     .arv{min-width:0}
     .cartao{box-shadow:none;border-width:1px;background:#fff;break-inside:avoid}
     .cartao.grande{background:#fff;color:#000;border-width:2px}
@@ -1071,3 +1073,42 @@ footer .lema{font-size:1.5rem;color:var(--mostarda)}
     .arvore-rolagem{cursor:grab}
     .arvore-rolagem.arrastando,.arvore-rolagem.arrastando .cartao{cursor:grabbing;user-select:none}
 }
+
+/* ===========================================================================
+   Correções 08/12/2026 — zoom da árvore, retrato no cabeçalho, ritmo vertical
+   =========================================================================== */
+
+/* ── Zoom da árvore ──────────────────────────────────────────────────────── */
+.arvore-acoes{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap}
+.arvore-zoom{display:inline-flex;align-items:center;gap:.35rem}
+.arvore-zoom button{
+    font-family:'Oswald',sans-serif;font-weight:700;font-size:.8rem;
+    border:var(--b) solid var(--tinta);border-radius:var(--r-full);
+    background:var(--creme);color:var(--tinta);cursor:pointer;
+    min-width:2rem;height:2rem;padding:0 .55rem;line-height:1;
+}
+.arvore-zoom button:hover{background:var(--papel)}
+.arvore-zoom #zoom-valor{
+    font-family:'Oswald',sans-serif;font-size:.75rem;color:var(--verde);
+    min-width:3rem;text-align:center;
+}
+
+/* ── Retrato do Batuta no cabeçalho ────────────────────────────────────────
+   O lado direito do verbete ficava vazio: agora é o retrato do homem que dá
+   nome à árvore, na mesma moldura de revelação das fichas. */
+.verbete-retrato{margin:1.8rem auto 0;max-width:230px;text-align:center}
+.verbete-retrato .retrato{width:100%;max-width:230px}
+.verbete-retrato figcaption{
+    font-family:'Special Elite','Courier New',monospace;font-size:.8rem;
+    color:var(--musgo);margin-top:.7rem;line-height:1.45;
+}
+@media (min-width:860px){
+    .verbete{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:2.5rem;align-items:start}
+    .verbete-retrato{grid-column:2;grid-row:1 / -1;margin:.5rem 0 0}
+}
+
+/* ── Topo da ficha da pessoa ───────────────────────────────────────────────
+   O retrato cresce um pouco e o bloco do nome ocupa a fileira inteira, para
+   não ficar uma faixa vazia à direita do título. */
+.pessoa-topo > div{flex:1;min-width:280px}
+.pessoa-topo .retrato{width:clamp(160px,26vw,240px)}

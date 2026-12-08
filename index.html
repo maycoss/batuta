@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Oswald:wght@400;500;600;700&family=Special+Elite&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/batuta/estilo.css?v=7">
+<link rel="stylesheet" href="/batuta/estilo.css?v=8">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Família Batuta","url":"https://maycoss.github.io/batuta/","inLanguage":"pt-BR","description":"Árvore genealógica e memória da família Batuta (Silva e Bezerra), de Anadia-AL a Boa Vista-RR."}</script></head>
 <body class="">
 <a class="pula" href="#miolo">Pular para o conteúdo</a>
@@ -44,6 +44,10 @@
             <li><span class="num">3</span><span><span class="classe">s.m.</span> Ant&ocirc;nio Barbosa da Silva (Anadia-AL, 1912 &mdash; Manaus, 1986), <em>o Homem dos Dentes de Diamante</em>: garimpeiro, diamant&aacute;rio e a figura mais popular da Boa Vista dos anos 60.</span></li>
             <li class="essa"><span class="num">4</span><span><span class="classe">s.f.</span> <strong>A nossa fam&iacute;lia &mdash; 407 pessoas nesta &aacute;rvore.</strong><br><span class="carimbo">&#10004; essa aqui</span></span></li>
         </ol>
+        <figure class="verbete-retrato">
+            <img class="retrato" src="/batuta/fotos/P500072.jpg" alt="Antônio Barbosa da Silva, o Batuta" width="370" height="378">
+            <figcaption>Antônio Barbosa da Silva, o Batuta — Anadia-AL, 1912 &middot; Manaus, 1986</figcaption>
+        </figure>
     </header>
 
     <section class="trio-secao" aria-label="Como funciona">
@@ -78,16 +82,16 @@
     </div>
 
     <div class="batuta-divisor" aria-hidden="true">
-        <svg viewBox="0 0 320 22" xmlns="http://www.w3.org/2000/svg">
-            <line x1="10" y1="14" x2="290" y2="6" stroke="#27211A" stroke-width="3" stroke-linecap="round"/>
-            <rect x="284" y="1" width="30" height="10" rx="5" transform="rotate(-1.6 299 6)" fill="#BF3B23" stroke="#27211A" stroke-width="2"/>
+        <svg viewBox="0 0 480 22" xmlns="http://www.w3.org/2000/svg">
+            <line x1="10" y1="14" x2="450" y2="6" stroke="#27211A" stroke-width="3" stroke-linecap="round"/>
+            <rect x="444" y="1" width="30" height="10" rx="5" transform="rotate(-1.6 459 6)" fill="#BF3B23" stroke="#27211A" stroke-width="2"/>
             <circle cx="10" cy="14" r="4" fill="#20563A" stroke="#27211A" stroke-width="2"/>
         </svg>
     </div>
 
     <section id="arvore">
         <h2>A &aacute;rvore da fam&iacute;lia</h2>
-        <p class="sub">A pessoa do meio fica no cart&atilde;o vermelho: quem veio <strong>antes</strong> dela sobe, quem veio <strong>depois</strong> desce. Clique em qualquer um pra ver a ficha &mdash; e, de dentro dela, pra p&ocirc;r essa pessoa no meio e continuar andando pela fam&iacute;lia. Quem tem <span style="color:var(--vermelho)">&#10022;</span> foi acrescentado pela fam&iacute;lia aqui no site.
+        <p class="sub">A pessoa do meio fica no retrato maior, com o aro vermelho e o nome em amarelo: quem veio <strong>antes</strong> dela sobe, quem veio <strong>depois</strong> desce. Clique em qualquer um pra ver a ficha &mdash; e, de dentro dela, pra p&ocirc;r essa pessoa no meio e continuar andando pela fam&iacute;lia. Quem tem <span style="color:var(--vermelho)">&#10022;</span> foi acrescentado pela fam&iacute;lia aqui no site.
         Procurando algu&eacute;m? Veja tamb&eacute;m o <a href="/batuta/indice/">&iacute;ndice com todos os 407 nomes</a>.</p>
         
         <div class="busca-caixa">
@@ -98,7 +102,15 @@
         <div class="arvore-caixa">
             <div class="arvore-topo">
                 <span class="arvore-raiz" id="raiz-rotulo"></span>
-                <a href="#" id="raiz-reset" style="display:none">voltar pro come&ccedil;o</a>
+                <span class="arvore-acoes">
+                    <a href="#" id="raiz-reset" style="display:none">voltar pro come&ccedil;o</a>
+                    <span class="arvore-zoom" role="group" aria-label="Zoom da árvore">
+                        <button type="button" id="zoom-menos" aria-label="Diminuir zoom">&minus;</button>
+                        <span id="zoom-valor" aria-live="polite">100%</span>
+                        <button type="button" id="zoom-mais" aria-label="Aumentar zoom">+</button>
+                        <button type="button" id="zoom-ajustar">Ajustar</button>
+                    </span>
+                </span>
             </div>
             <div class="arvore-com-regua">
                 <div class="regua" id="regua" aria-hidden="true"></div>
@@ -123,10 +135,10 @@
             </section>
 
     <div class="batuta-divisor" aria-hidden="true">
-        <svg viewBox="0 0 320 22" xmlns="http://www.w3.org/2000/svg">
-            <line x1="30" y1="8" x2="310" y2="16" stroke="#27211A" stroke-width="3" stroke-linecap="round"/>
+        <svg viewBox="0 0 480 22" xmlns="http://www.w3.org/2000/svg">
+            <line x1="30" y1="8" x2="470" y2="16" stroke="#27211A" stroke-width="3" stroke-linecap="round"/>
             <rect x="6" y="6" width="30" height="10" rx="5" transform="rotate(1.6 21 11)" fill="#20563A" stroke="#27211A" stroke-width="2"/>
-            <circle cx="310" cy="16" r="4" fill="#BF3B23" stroke="#27211A" stroke-width="2"/>
+            <circle cx="470" cy="16" r="4" fill="#BF3B23" stroke="#27211A" stroke-width="2"/>
         </svg>
     </div>
 
@@ -152,9 +164,9 @@
     </section>
 
     <div class="batuta-divisor" aria-hidden="true">
-        <svg viewBox="0 0 320 22" xmlns="http://www.w3.org/2000/svg">
-            <line x1="10" y1="14" x2="290" y2="6" stroke="#27211A" stroke-width="3" stroke-linecap="round"/>
-            <rect x="284" y="1" width="30" height="10" rx="5" transform="rotate(-1.6 299 6)" fill="#BF3B23" stroke="#27211A" stroke-width="2"/>
+        <svg viewBox="0 0 480 22" xmlns="http://www.w3.org/2000/svg">
+            <line x1="10" y1="14" x2="450" y2="6" stroke="#27211A" stroke-width="3" stroke-linecap="round"/>
+            <rect x="444" y="1" width="30" height="10" rx="5" transform="rotate(-1.6 459 6)" fill="#BF3B23" stroke="#27211A" stroke-width="2"/>
             <circle cx="10" cy="14" r="4" fill="#20563A" stroke="#27211A" stroke-width="2"/>
         </svg>
     </div>
@@ -383,6 +395,7 @@ function desenhaArvore() {
         if (d > 0)      ped.style.marginRight = (d * 2) + 'px';
         else if (d < 0) ped.style.marginLeft  = (-d * 2) + 'px';
     }
+    aplicaZoom();
 
     // A régua da esquerda: dá nome a cada fileira, e é o que faz o desenho ser
     // lido como árvore genealógica e não como um monte de caixa ligada. Os
@@ -418,10 +431,60 @@ function desenhaArvore() {
         const c = rol.getBoundingClientRect(), e = eu.getBoundingClientRect();
         rol.scrollLeft += (e.left + e.width / 2) - (c.left + rol.clientWidth / 2);
     }
+    atualizaZoomRotulo();
 }
 document.getElementById('raiz-reset').addEventListener('click', ev => {
     ev.preventDefault(); raizAtual = RAIZ_PADRAO; desenhaArvore();
 });
+
+// ── Zoom da árvore ──
+// A árvore é mais larga que a tela em quase todo mundo: sem zoom, as pontas
+// ficam cortadas e só se vê o meio. "Ajustar" encolhe o desenho até caber
+// (só quando ainda dá para ler, ≥55%); no telefone, onde caber tudo deixaria
+// os nomes ilegíveis, fica 100% com a rolagem centrada no meio — e os botões
+// +/− deixam o visitante escolher. O `zoom` (e não `transform: scale`) é o
+// que mantém a régua, a centralização e a rolagem coerentes, porque ele mexe
+// no layout, não só no visual.
+let zoomModo = 'auto';
+let zoomManual = 1;
+function aplicaZoom() {
+    const alvo = document.getElementById('arvore-render');
+    const rol = document.getElementById('arvore-rolagem');
+    if (!alvo || !rol) return;
+    alvo.style.zoom = '';
+    if (zoomModo === 'manual') { alvo.style.zoom = zoomManual; return; }
+    const largura = alvo.scrollWidth, disponivel = rol.clientWidth;
+    if (largura > disponivel) {
+        const escala = disponivel / largura;
+        if (escala >= 0.55) alvo.style.zoom = escala;
+    }
+}
+function zoomEfetivo() {
+    const alvo = document.getElementById('arvore-render');
+    return alvo && alvo.style.zoom ? parseFloat(alvo.style.zoom) : 1;
+}
+function atualizaZoomRotulo() {
+    const el = document.getElementById('zoom-valor');
+    if (!el) return;
+    el.textContent = Math.round(zoomEfetivo() * 100) + '%';
+}
+function mudaZoom(passo) {
+    zoomModo = 'manual';
+    zoomManual = Math.min(1.3, Math.max(0.45, Math.round((zoomEfetivo() + passo) * 10) / 10));
+    desenhaArvore();
+}
+document.getElementById('zoom-menos').addEventListener('click', () => mudaZoom(-0.1));
+document.getElementById('zoom-mais').addEventListener('click', () => mudaZoom(0.1));
+document.getElementById('zoom-ajustar').addEventListener('click', () => {
+    zoomModo = 'auto'; zoomManual = 1; desenhaArvore();
+});
+let zoomResizeT = null;
+window.addEventListener('resize', () => {
+    if (zoomModo !== 'auto') return;
+    clearTimeout(zoomResizeT);
+    zoomResizeT = setTimeout(desenhaArvore, 150);
+});
+
 
 // ── Arrastar a árvore com o mouse ──
 // Segurar e arrastar move o desenho: de lado rola a faixa da árvore, para
@@ -504,7 +567,7 @@ document.addEventListener('click', ev => {
     if (!b) return;
     if (b.classList.contains('cartao') || b.classList.contains('lk')) { abreFicha(b.dataset.id); return; }
     if (b.dataset.acao === 'fechar') fundo.classList.remove('aberta');
-    if (b.dataset.acao === 'raiz') { raizAtual = b.dataset.id; desenhaArvore(); fundo.classList.remove('aberta'); document.getElementById('arvore').scrollIntoView(); }
+    if (b.dataset.acao === 'raiz') { raizAtual = b.dataset.id; desenhaArvore(); fundo.classList.remove('aberta'); const eu = document.querySelector('.cartao.grande'); if (eu) eu.scrollIntoView({ block: 'center', inline: 'center' }); }
     if (b.dataset.acao === 'add') {
         fundo.classList.remove('aberta');
         const dobra = document.querySelector('details.dobra');
